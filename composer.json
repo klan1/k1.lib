@@ -37,7 +37,8 @@
             "src/functions/utils.php",
             "src/functions/xml.php",
             "src/functions/html-common.php",
-            "src/functions/html-tag-aplications.php"
-        ]
+            "src/functions/html-tag-aplications.php",
+            "src/asset_boot.php"
+            ]
     }
 }

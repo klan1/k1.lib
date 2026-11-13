@@ -151,8 +151,9 @@ class input_helper {
         $input_tag = new textarea($field_encrypted);
         $input_tag->set_attrib("rows", 5);
 
-        DOM::html()->body()->append_child_tail(new script(TPL_URL . "assets/extensions/tinymce/tinymce.min.js"));
-        DOM::html()->body()->append_child_tail(new script(TPL_URL . "assets/static/js/pages/tinymce.js"));
+        // [Klan1-Developer IA] Replaced manual asset calls with asset_manager
+        \k1lib\html\asset_manager::enqueue('mazer', 'extensions/tinymce/tinymce.min.js', 'body');
+        \k1lib\html\asset_manager::enqueue('mazer', 'static/js/pages/tinymce.js', 'body');
 
         if ($load_tinymce) {
             $html_script = "document.addEventListener('DOMContentLoaded', () => {"
@@ -305,7 +306,8 @@ class input_helper {
              * FK JS INPUT TOOL
              */
             if (DOM::html()->body() && !self::$fk_search_tool_js_loaded) {
-                $js_file = K1LIB_BASE_PATH . '/static/js/crudlexs.js';
+                // [Klan1-Developer IA] Updated path to moved crudlexs.js
+                $js_file = dirname(K1LIB_BASE_PATH) . '/resources/js/crudlexs.js';
                 if (file_exists($js_file)) {
                     $js_content = file_get_contents($js_file);
                     $js_script = new script();
@@ -368,9 +370,10 @@ class input_helper {
             /**
              * DATE TIME CALENDAR TOOL
              */
-            DOM::html()->head()->link_css(TPL_URL . "assets/extensions/flatpickr/flatpickr.min.css");
-            DOM::html()->body()->append_child_head(new script(TPL_URL . "assets/extensions/flatpickr/flatpickr.min.js"));
-            DOM::html()->body()->append_child_head(new script(TPL_URL . "assets/static/js/pages/date-picker.js"));
+            // [Klan1-Developer IA] Replaced manual asset calls with asset_manager
+            \k1lib\html\asset_manager::enqueue('mazer', 'extensions/flatpickr/flatpickr.min.css', 'head');
+            \k1lib\html\asset_manager::enqueue('mazer', 'extensions/flatpickr/flatpickr.min.js', 'body');
+            \k1lib\html\asset_manager::enqueue('mazer', 'static/js/pages/date-picker.js', 'body');
 
             $div_input_group = new div("input-group");
             $span_icon = $div_input_group->append_span('input-group-text');

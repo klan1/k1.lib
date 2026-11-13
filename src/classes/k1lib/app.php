@@ -153,16 +153,17 @@ class app {
         define('k1app\K1APP_ASSETS_PATH', K1APP_ROOT . 'public/assets/'); // 2.0
         define('k1app\K1APP_ASSETS_TEMPLATES_PATH', K1APP_ASSETS_PATH . 'templates/'); // 2.0
         define('k1app\K1APP_ASSETS_SMARTY_PATH', K1APP_ASSETS_PATH . 'templates/smarty_tmp/'); // 2.0
-        define('k1app\K1APP_ASSETS_IMAGES_PATH', K1APP_ASSETS_PATH . 'static/img/'); // 2.0
-        define('k1app\K1APP_ASSETS_CSS_PATH', K1APP_ASSETS_PATH . 'static/css/'); // 2.0
-        define('k1app\K1APP_ASSETS_JS_PATH', K1APP_ASSETS_PATH . 'static/js/'); // 2.0
+        // [Klan1-Developer IA] Static asset paths moved to resources/
+        define('k1app\K1APP_ASSETS_IMAGES_PATH', K1APP_ROOT . 'resources/img/'); // 2.0
+        define('k1app\K1APP_ASSETS_CSS_PATH', K1APP_ROOT . 'resources/css/'); // 2.0
+        define('k1app\K1APP_ASSETS_JS_PATH', K1APP_ROOT . 'resources/js/'); // 2.0
         // define('k1app\K1APP_VIEWS_PATH', \k1app\K1APP_ROOT . '/views/');
         // define('k1app\K1APP_VIEWS_CRUD_PATH', \k1app\K1APP_VIEWS_PATH . '/k1lib.crud/');
         define('k1app\K1APP_SETTINGS_PATH', K1APP_ROOT . 'settings/');
         define('k1app\K1APP_UPLOADS_PATH', K1APP_ASSETS_PATH . 'uploads/');
         define('k1app\K1APP_SHELL_SCRIPTS_PATH', K1APP_ASSETS_PATH . 'shell-scripts/');
         // define('k1app\K1APP_TEMPLATES_PATH', \k1app\K1APP_RESOURCES_PATH . '/templates/');
-        define('k1app\K1APP_FONTS_PATH', K1APP_ASSETS_PATH . 'fonts/');
+        define('k1app\K1APP_FONTS_PATH', K1APP_ROOT . 'resources/css/fonts/');
 
         /**
          * COMPOSER
@@ -188,9 +189,10 @@ class app {
             define('k1app\K1APP_HOME_URL', K1APP_URL);
             define('k1app\K1APP_ASSETS_URL', K1APP_HOME_URL . 'assets/');
 //            define('k1app\K1APP_IMAGES_URL', K1APP_ASSETS_URL . 'images/');
-            define('k1app\K1APP_ASSETS_IMAGES_URL', K1APP_ASSETS_URL . 'static/img/'); // 2.0
-            define('k1app\K1APP_ASSETS_CSS_URL', K1APP_ASSETS_URL . 'static/css/'); // 2.0
-            define('k1app\K1APP_ASSETS_JS_URL', K1APP_ASSETS_URL . 'static/js/'); // 2.0
+            // [Klan1-Developer IA] Static asset URLs moved to resources/app/
+            define('k1app\K1APP_ASSETS_IMAGES_URL', K1APP_HOME_URL . 'resources/app/img/'); // 2.0
+            define('k1app\K1APP_ASSETS_CSS_URL', K1APP_HOME_URL . 'resources/app/css/'); // 2.0
+            define('k1app\K1APP_ASSETS_JS_URL', K1APP_HOME_URL . 'resources/app/js/'); // 2.0
 
             define('k1app\K1APP_UPLOADS_URL', K1APP_ASSETS_URL . 'uploads/');
             define('k1app\K1APP_ASSETS_TEMPLATES_URL', K1APP_ASSETS_URL . 'templates/');

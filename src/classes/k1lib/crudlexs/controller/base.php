@@ -664,7 +664,8 @@ class base {
 
     public function start_board($specific_board_to_start = NULL) {
 
-        DOM::html()->body()->append_child_head(new script(TPL_URL . "assets/extensions/jquery/jquery.min.js"));
+        // [Klan1-Developer IA] Replaced manual asset call with asset_manager
+        \k1lib\html\asset_manager::enqueue('mazer', 'extensions/jquery/jquery.min.js', 'body');
 
         $this->board_started = TRUE;
         if ($this->board_inited) {
