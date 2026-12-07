@@ -21,7 +21,8 @@
         "ramsey/uuid": "^4",
         "smarty/smarty": "^5.4",
         "gettext/translator": "v1.2.1",
-        "klan1/k1.lib-crudlexs": "dev-master"
+        "klan1/k1.lib-crudlexs": "dev-main",
+        "klan1/k1.lib-html": "dev-master"
     },
     "autoload": {
         "psr-4": {

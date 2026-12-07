@@ -373,7 +373,7 @@ function form_file_upload_handle($file_data, $field_config, $table_name = null) 
  * @param PDO_k1|null $db Database connection
  * @return array|false Array of errors or FALSE if valid
  */
-function form_check_values(&$form_array, $table_array_config, PDO_k1 $db = NULL) {
+function form_check_values(&$form_array, $table_array_config, ?PDO_k1 $db = NULL) {
     if (!is_array($form_array)) {
         die(__FUNCTION__ . " need an array to work on \$form_array");
     }
